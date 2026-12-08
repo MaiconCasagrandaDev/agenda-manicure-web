@@ -1,17 +1,28 @@
 @import "tailwindcss";
 
-/* Paleta nude rosé */
+/*
+  Tema "Nude": base clara e um destaque caramelo.
+  Contraste conferido (WCAG AA, mínimo 4.5:1):
+  branco sobre primary 5.70 · primary sobre tint 5.06 · muted sobre tint 4.90
+*/
 @theme {
-    --color-background: #fbf6f3;
-    --color-surface: #ffffff;
-    --color-soft: #ead2cc;
-    --color-primary: #9c5b5b;
-    --color-primary-hover: #864a4a;
-    --color-ink: #3a2e2c;
-    --color-muted: #8c7b77;
+    --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+    --color-background: #fffcf9; /* fundo das páginas */
+    --color-surface: #ffffff;    /* cards, campos, chips */
+    --color-tint: #f9f0e8;       /* item selecionado, selos */
+    --color-soft: #eeddcd;       /* espaço da foto, capa */
+    --color-line: #eee2d7;       /* bordas finas */
+    --color-primary: #8e5a40;    /* botões e destaques */
+    --color-primary-hover: #774a34;
+    --color-ink: #2b231f;        /* títulos e textos */
+    --color-muted: #74665f;      /* textos de apoio */
+    --color-danger: #b42318;     /* mensagens de erro */
+    --color-success: #16a34a;    /* "Aberto agora" */
 }
 
 body {
     background-color: var(--color-background);
     color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
 }
