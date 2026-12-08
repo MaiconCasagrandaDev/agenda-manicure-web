@@ -1,18 +1,20 @@
 import { Link, useNavigate } from "react-router";
 import { useBooking } from "../booking/BookingContext";
+import { useBusiness } from "../business/BusinessContext";
 import { BookingFooter } from "../components/BookingFooter";
 import { BookingHeader } from "../components/BookingHeader";
 import { formatLongDate, formatPrice, formatTime } from "../lib/format";
 
 export function ReceiptPage() {
   const { receipt } = useBooking();
+  const { business } = useBusiness();
   const navigate = useNavigate();
 
   // Abriu a página direto, sem ter agendado
   if (!receipt) {
     return (
       <main className="mx-auto max-w-md px-4 pt-8">
-        <Link to="/" className="font-semibold text-primary">
+        <Link to="/agendar" className="font-semibold text-primary">
           Fazer um agendamento
         </Link>
       </main>
@@ -52,7 +54,7 @@ export function ReceiptPage() {
 
         <h1 className="mt-5 text-2xl font-semibold text-ink">Pedido recebido!</h1>
         <p className="mt-2 text-muted">
-          A Carol vai confirmar o seu horário pelo WhatsApp em breve.
+          {business.professionalName} vai confirmar o seu horário pelo WhatsApp em breve.
         </p>
 
         {/* Status: ainda não está confirmado */}
@@ -71,7 +73,7 @@ export function ReceiptPage() {
         </dl>
       </main>
 
-      <BookingFooter disabled={false} onNext={() => navigate("/")} label="Novo agendamento">
+      <BookingFooter disabled={false} onNext={() => navigate("/agendar")} label="Novo agendamento">
         <p className="font-semibold text-ink">Tudo certo!</p>
         <p className="text-muted">Pode fechar esta página.</p>
       </BookingFooter>

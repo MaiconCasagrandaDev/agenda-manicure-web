@@ -59,7 +59,7 @@ export function ServicesPage() {
 
   return (
     <>
-      <BookingHeader />
+      <BookingHeader backTo="/" />
 
       <main className="mx-auto max-w-md px-4 pt-6 pb-32">
         <h1 className="text-2xl font-semibold text-ink">

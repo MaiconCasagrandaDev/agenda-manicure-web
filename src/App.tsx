@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router";
+import { HomePage } from "./pages/HomePage";
 import { ServicesPage } from "./pages/ServicesPage";
 import { DateTimePage } from "./pages/DateTimePage";
 import { CustomerPage } from "./pages/CustomerPage";
@@ -14,7 +15,8 @@ function App() {
   return (
     <Routes>
       {/* Cliente */}
-      <Route path="/" element={<ServicesPage />} />
+      <Route path="/" element={<HomePage />} />
+      <Route path="/agendar" element={<ServicesPage />} />
       <Route path="/horario" element={<DateTimePage />} />
       <Route path="/seus-dados" element={<CustomerPage />} />
       <Route path="/pedido-recebido" element={<ReceiptPage />} />

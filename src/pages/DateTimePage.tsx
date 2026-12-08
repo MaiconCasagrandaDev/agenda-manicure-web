@@ -61,7 +61,7 @@ export function DateTimePage() {
     return (
       <main className="mx-auto max-w-md px-4 pt-8">
         <p className="text-muted">Você ainda não escolheu nenhum serviço.</p>
-        <Link to="/" className="mt-2 inline-block font-semibold text-primary">
+        <Link to="/agendar" className="mt-2 inline-block font-semibold text-primary">
           Escolher serviços
         </Link>
       </main>
@@ -83,7 +83,7 @@ export function DateTimePage() {
 
   return (
     <>
-      <BookingHeader backTo="/" />
+      <BookingHeader backTo="/agendar" />
 
       <main className="mx-auto max-w-md px-4 pt-6 pb-32">
         <h1 className="text-2xl font-semibold text-ink">Selecione a data</h1>

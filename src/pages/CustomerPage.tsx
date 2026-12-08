@@ -53,7 +53,7 @@ export function CustomerPage() {
     return (
       <main className="mx-auto max-w-md px-4 pt-8">
         <p className="text-muted">Faltam informações do agendamento.</p>
-        <Link to="/" className="mt-2 inline-block font-semibold text-primary">
+        <Link to="/agendar" className="mt-2 inline-block font-semibold text-primary">
           Começar de novo
         </Link>
       </main>
