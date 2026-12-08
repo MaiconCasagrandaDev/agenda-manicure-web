@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { useBusiness } from "../business/BusinessContext";
+import { IS_DEMO, PORTFOLIO_URL } from "../lib/demo";
 import { formatBrazilianMobile } from "../lib/phone";
 import { whatsappLink } from "../lib/whatsapp";
 import { InstagramIcon } from "./InstagramIcon";
@@ -49,7 +50,8 @@ export function SiteFooter() {
           </a>
         )}
 
-        <div className="grid gap-10 py-12 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-16">
+        {/* Sem o card do Instagram, o espaço de cima já vem do próprio rodapé */}
+        <div className={`grid gap-10 pb-12 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-16 ${business.instagram ? "pt-12" : ""}`}>
           <div>
             <p className="text-xl font-semibold text-ink">{business.name}</p>
             {business.tagline && <p className="mt-2 max-w-sm text-pretty text-muted">{business.tagline}</p>}
@@ -117,9 +119,24 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="border-t border-line py-6 text-center text-sm text-muted lg:text-left">
-          © {year} {business.name}. Todos os direitos reservados.
-        </p>
+        <div className="flex flex-col items-center gap-2 border-t border-line py-6 text-sm text-muted lg:flex-row lg:justify-between">
+          <p>
+            © {year} {business.name}. Todos os direitos reservados.
+          </p>
+          {IS_DEMO && (
+            <p>
+              Demonstração criada por Maicon ·{" "}
+              <a
+                href={PORTFOLIO_URL}
+                {...external}
+                className="inline-flex items-center gap-0.5 font-semibold text-primary hover:underline"
+              >
+                ver portfólio
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            </p>
+          )}
+        </div>
       </div>
     </footer>
   );

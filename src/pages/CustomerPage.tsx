@@ -7,6 +7,8 @@ import { useBooking } from "../booking/BookingContext";
 import { BookingFooter } from "../components/BookingFooter";
 import { BookingHeader } from "../components/BookingHeader";
 import { TextField } from "../components/TextField";
+import { Info } from "lucide-react";
+import { IS_DEMO } from "../lib/demo";
 import { formatPrice, formatSlotDate } from "../lib/format";
 import { formatBrazilianMobile, parseBrazilianMobile } from "../lib/phone";
 
@@ -130,6 +132,17 @@ export function CustomerPage() {
       <main className="px-4 lg:px-0 lg:pb-16 pt-6 pb-32">
         <h1 className="text-2xl font-semibold text-ink">Seus dados</h1>
         <p className="mt-2 text-muted">Para confirmarmos o seu horário.</p>
+
+        {/* Demo pública: reforça para não digitar dados reais bem onde eles seriam digitados */}
+        {IS_DEMO && (
+          <p className="mt-5 flex gap-2.5 rounded-2xl border border-line bg-tint p-4 text-sm text-ink">
+            <Info className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+            <span>
+              <strong className="font-semibold">Isto é uma demonstração:</strong> use um nome e um celular de
+              teste, ex.: Maria Teste · <span className="whitespace-nowrap">(11) 99999-0000</span>
+            </span>
+          </p>
+        )}
 
         <form
           id={FORM_ID}

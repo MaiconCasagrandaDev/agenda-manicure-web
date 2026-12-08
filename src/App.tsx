@@ -1,4 +1,5 @@
-import { Route, Routes } from "react-router";
+import { Route, Routes, useLocation } from "react-router";
+import { DemoBanner } from "./components/DemoBanner";
 import { HomePage } from "./pages/HomePage";
 import { ServicesPage } from "./pages/ServicesPage";
 import { DateTimePage } from "./pages/DateTimePage";
@@ -12,24 +13,29 @@ import { BlocksPage } from "./pages/admin/BlocksPage";
 import { NewBlockPage } from "./pages/admin/NewBlockPage";
 
 function App() {
+  const { pathname } = useLocation();
   return (
-    <Routes>
-      {/* Cliente */}
-      <Route path="/" element={<HomePage />} />
-      <Route path="/agendar" element={<ServicesPage />} />
-      <Route path="/horario" element={<DateTimePage />} />
-      <Route path="/seus-dados" element={<CustomerPage />} />
-      <Route path="/pedido-recebido" element={<ReceiptPage />} />
+    <>
+      {/* Aviso da demo pública só nas telas da cliente (o painel é privado) */}
+      {!pathname.startsWith("/admin") && <DemoBanner />}
+      <Routes>
+        {/* Cliente */}
+        <Route path="/" element={<HomePage />} />
+        <Route path="/agendar" element={<ServicesPage />} />
+        <Route path="/horario" element={<DateTimePage />} />
+        <Route path="/seus-dados" element={<CustomerPage />} />
+        <Route path="/pedido-recebido" element={<ReceiptPage />} />
 
-      {/* Painel da manicure */}
-      <Route path="/admin/login" element={<LoginPage />} />
-      <Route path="/admin" element={<AdminLayout />}>
-        <Route index element={<PendingPage />} />
-        <Route path="agenda" element={<AgendaPage />} />
-        <Route path="bloqueios" element={<BlocksPage />} />
-        <Route path="bloqueios/novo" element={<NewBlockPage />} />
-      </Route>
-    </Routes>
+        {/* Painel da manicure */}
+        <Route path="/admin/login" element={<LoginPage />} />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<PendingPage />} />
+          <Route path="agenda" element={<AgendaPage />} />
+          <Route path="bloqueios" element={<BlocksPage />} />
+          <Route path="bloqueios/novo" element={<NewBlockPage />} />
+        </Route>
+      </Routes>
+    </>
   );
 }
 
