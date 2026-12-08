@@ -25,3 +25,6 @@ dist-ssr
 
 # Variáveis de ambiente
 .env
+
+# Contexto do Claude Code (só local)
+CLAUDE.md
