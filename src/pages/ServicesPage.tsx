@@ -71,7 +71,7 @@ export function ServicesPage() {
 
         {loading && <p className="mt-6 text-muted">Carregando serviços...</p>}
         {error && (
-          <p className="mt-6 text-primary">
+          <p role="alert" className="mt-6 text-danger">
             Não foi possível carregar os serviços.
           </p>
         )}

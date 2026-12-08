@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getAvailability, type AvailableDay } from "../api/availability";
 import { useBooking } from "../booking/BookingContext";
 import { BookingHeader } from "../components/BookingHeader";
@@ -88,7 +89,7 @@ export function DateTimePage() {
         <h1 className="text-2xl font-semibold text-ink">Selecione a data</h1>
 
         {loading && <p className="mt-4 text-muted">Carregando horários...</p>}
-        {error && <p className="mt-4 text-primary">{error}</p>}
+        {error && <p role="alert" className="mt-4 text-danger">{error}</p>}
 
         {!loading && !error && (
           <>
@@ -98,9 +99,9 @@ export function DateTimePage() {
                 type="button"
                 aria-label="Dias anteriores"
                 onClick={() => scrollDays(-1)}
-                className="shrink-0 px-1 text-2xl text-ink"
+                className="flex size-9 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-tint"
               >
-                ‹
+                <ChevronLeft className="size-5" aria-hidden="true" />
               </button>
 
               <div
@@ -117,11 +118,11 @@ export function DateTimePage() {
                       disabled={full}
                       aria-pressed={selected}
                       onClick={() => chooseDay(d.date)}
-                      className={`w-24 shrink-0 snap-start rounded-2xl border-2 py-2 text-center transition
-                        ${selected ? "border-primary bg-primary text-white" : "border-soft bg-surface text-ink"}
+                      className={`w-[5.5rem] shrink-0 snap-start rounded-2xl border py-2.5 text-center transition
+                        ${selected ? "border-primary bg-primary text-white" : "border-line bg-surface text-ink"}
                         ${full ? "cursor-not-allowed opacity-40" : "hover:border-primary"}`}
                     >
-                      <span className="block text-lg font-semibold">
+                      <span className="block text-base font-semibold tabular-nums">
                         {shortDate(d.date)}
                       </span>
                       <span className="block text-sm">
@@ -136,9 +137,9 @@ export function DateTimePage() {
                 type="button"
                 aria-label="Próximos dias"
                 onClick={() => scrollDays(1)}
-                className="shrink-0 px-1 text-2xl text-ink"
+                className="flex size-9 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-tint"
               >
-                ›
+                <ChevronRight className="size-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -171,11 +172,11 @@ export function DateTimePage() {
                             type="button"
                             aria-pressed={selected}
                             onClick={() => setSelectedTime(time)}
-                            className={`rounded-full border-2 py-2 text-center transition
+                            className={`rounded-full border py-2.5 text-center text-sm font-medium tabular-nums transition
                               ${
                                 selected
                                   ? "border-primary bg-primary font-semibold text-white"
-                                  : "border-soft bg-surface text-ink hover:border-primary"
+                                  : "border-line bg-surface text-ink hover:border-primary"
                               }`}
                           >
                             {time}

@@ -17,7 +17,8 @@ export function BookingFooter({
   label = "Avançar",
 }: BookingFooterProps) {
   return (
-    <footer className="fixed inset-x-0 bottom-0 border-t border-soft bg-surface">
+    // safe-area: no iPhone, o botão não fica embaixo da barrinha de gestos
+    <footer className="fixed inset-x-0 bottom-0 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
       <div className="mx-auto flex max-w-md items-center justify-between gap-4 px-4 py-3">
         <div className="min-w-0 text-sm">{children}</div>
         <button
@@ -27,7 +28,7 @@ export function BookingFooter({
           form={formId}
           onClick={onNext}
           disabled={disabled}
-          className="shrink-0 rounded-xl bg-primary px-6 py-3 font-semibold text-white transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
+          className="shrink-0 rounded-xl bg-primary px-7 py-3.5 font-semibold text-white shadow-sm transition hover:bg-primary-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
         >
           {label}
         </button>

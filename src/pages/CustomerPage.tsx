@@ -187,7 +187,7 @@ export function CustomerPage() {
           {submitError && (
             <div
               role="alert"
-              className="rounded-xl border-2 border-primary bg-surface p-3 text-sm text-ink"
+              className="rounded-xl border border-danger/30 bg-danger/5 p-3 text-sm text-ink"
             >
               {submitError}{" "}
               <Link to="/horario" className="font-semibold text-primary">

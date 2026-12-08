@@ -56,12 +56,12 @@ export function ReceiptPage() {
         </p>
 
         {/* Status: ainda não está confirmado */}
-        <span className="mt-4 inline-block rounded-full bg-soft px-3 py-1 text-xs font-semibold uppercase tracking-widest text-primary">
+        <span className="mt-4 inline-block rounded-full bg-tint px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
           Aguardando confirmação
         </span>
 
         {/* Card com o resumo do agendamento */}
-        <dl className="mt-6 divide-y divide-soft rounded-2xl border-2 border-soft bg-surface text-left">
+        <dl className="mt-6 divide-y divide-line rounded-2xl border border-line bg-surface text-left">
           {details.map((item) => (
             <div key={item.label} className="flex items-start justify-between gap-4 px-4 py-3">
               <dt className="text-sm text-muted">{item.label}</dt>

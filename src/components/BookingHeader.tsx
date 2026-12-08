@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { ChevronLeft } from "lucide-react";
 import { SALON_NAME } from "../config";
 import type { ReactNode } from "react";
 
@@ -14,41 +15,35 @@ export function BookingHeader({
   action,
 }: BookingHeaderProps) {
   return (
-    <header className="border-b border-soft bg-background">
-      {/* relative: a seta fica "presa" na esquerda sem empurrar o centro */}
-      <div className="relative mx-auto flex max-w-md items-center justify-center px-4 py-4">
+    <header className="border-b border-line bg-background">
+      <div className="mx-auto flex max-w-md items-center gap-3 px-4 py-3">
         {backTo && (
           <Link
             to={backTo}
             aria-label="Voltar"
-            className="absolute left-4 top-1/2 -translate-y-1/2 px-1 text-2xl text-ink"
+            // 44px: tamanho mínimo confortável para o dedo
+            className="-ml-2 flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-tint"
           >
-            ←
+            <ChevronLeft className="size-6" aria-hidden="true" />
           </Link>
         )}
 
-        <div className="flex items-center gap-5">
-          {/* Logo provisório: inicial do nome dentro de um círculo */}
-          <div
-            aria-hidden="true"
-            className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-soft bg-surface text-lg font-semibold text-primary"
-          >
-            {SALON_NAME.charAt(0)}
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted">
-              {SALON_NAME}
-            </p>
-            <p className="mt-0.5 text-xl font-semibold text-ink">{title}</p>
-          </div>
+        {/* Logo provisório: inicial do nome dentro de um círculo */}
+        <div
+          aria-hidden="true"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-base font-semibold text-primary"
+        >
+          {SALON_NAME.charAt(0)}
         </div>
 
-        {action && (
-          <div className="absolute right-4 top-1/2 -translate-y-1/2">
-            {action}
-          </div>
-        )}
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-xs font-medium uppercase tracking-wider text-muted">
+            {SALON_NAME}
+          </p>
+          <p className="text-lg font-semibold leading-tight text-ink">{title}</p>
+        </div>
+
+        {action && <div className="shrink-0">{action}</div>}
       </div>
     </header>
   );
