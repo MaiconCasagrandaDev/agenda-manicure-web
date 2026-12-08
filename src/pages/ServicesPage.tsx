@@ -1,3 +1,4 @@
+import { BookingColumns } from "../components/BookingColumns";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { getServices, type Service } from "../api/services";
@@ -59,9 +60,10 @@ export function ServicesPage() {
 
   return (
     <>
-      <BookingHeader backTo="/" />
+      <BookingHeader wide backTo="/" />
 
-      <main className="mx-auto max-w-md px-4 pt-6 pb-32">
+      <BookingColumns>
+      <main className="px-4 lg:px-0 lg:pb-16 pt-6 pb-32">
         <h1 className="text-2xl font-semibold text-ink">
           Agende seu atendimento
         </h1>
@@ -112,6 +114,7 @@ export function ServicesPage() {
           </>
         )}
       </BookingFooter>
+      </BookingColumns>
     </>
   );
 }

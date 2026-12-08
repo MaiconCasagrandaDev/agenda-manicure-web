@@ -1,3 +1,4 @@
+import { BookingColumns } from "../components/BookingColumns";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -83,9 +84,10 @@ export function DateTimePage() {
 
   return (
     <>
-      <BookingHeader backTo="/agendar" />
+      <BookingHeader wide backTo="/agendar" />
 
-      <main className="mx-auto max-w-md px-4 pt-6 pb-32">
+      <BookingColumns>
+      <main className="px-4 lg:px-0 lg:pb-16 pt-6 pb-32">
         <h1 className="text-2xl font-semibold text-ink">Selecione a data</h1>
 
         {loading && <p className="mt-4 text-muted">Carregando horários...</p>}
@@ -126,7 +128,7 @@ export function DateTimePage() {
                         {shortDate(d.date)}
                       </span>
                       <span className="block text-sm">
-                        {full ? "Sem horários" : weekdayName(d.weekday)}
+                        {full ? "Sem vagas" : weekdayName(d.weekday)}
                       </span>
                     </button>
                   );
@@ -163,7 +165,7 @@ export function DateTimePage() {
                     <h3 className="text-xs font-semibold uppercase tracking-widest text-muted">
                       {group.label}
                     </h3>
-                    <div className="mt-2 grid grid-cols-3 gap-2">
+                    <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5">
                       {group.times.map((time) => {
                         const selected = time === selectedTime;
                         return (
@@ -210,6 +212,7 @@ export function DateTimePage() {
           <span className="text-muted">Escolha o dia e o horário</span>
         )}
       </BookingFooter>
+      </BookingColumns>
     </>
   );
 }

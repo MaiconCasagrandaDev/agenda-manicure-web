@@ -1,3 +1,4 @@
+import { BookingColumns } from "../components/BookingColumns";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { createAppointment } from "../api/appointments";
@@ -123,9 +124,10 @@ export function CustomerPage() {
 
   return (
     <>
-      <BookingHeader backTo="/horario" />
+      <BookingHeader wide backTo="/horario" />
 
-      <main className="mx-auto max-w-md px-4 pt-6 pb-32">
+      <BookingColumns>
+      <main className="px-4 lg:px-0 lg:pb-16 pt-6 pb-32">
         <h1 className="text-2xl font-semibold text-ink">Seus dados</h1>
         <p className="mt-2 text-muted">Para confirmarmos o seu horário.</p>
 
@@ -213,6 +215,7 @@ export function CustomerPage() {
           {formatPrice(totalCents / 100)}
         </p>
       </BookingFooter>
+      </BookingColumns>
     </>
   );
 }

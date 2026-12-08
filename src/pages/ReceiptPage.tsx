@@ -1,3 +1,4 @@
+import { BookingColumns } from "../components/BookingColumns";
 import { Link, useNavigate } from "react-router";
 import { useBooking } from "../booking/BookingContext";
 import { useBusiness } from "../business/BusinessContext";
@@ -33,9 +34,10 @@ export function ReceiptPage() {
 
   return (
     <>
-      <BookingHeader title="Agendamento" />
+      <BookingHeader wide title="Agendamento" />
 
-      <main className="mx-auto max-w-md px-4 pt-10 pb-32 text-center">
+      <BookingColumns>
+      <main className="px-4 lg:px-0 lg:pb-16 pt-10 pb-32 text-center">
         {/* Ícone de "deu certo" */}
         <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-primary text-white">
           <svg
@@ -77,6 +79,7 @@ export function ReceiptPage() {
         <p className="font-semibold text-ink">Tudo certo!</p>
         <p className="text-muted">Pode fechar esta página.</p>
       </BookingFooter>
+      </BookingColumns>
     </>
   );
 }

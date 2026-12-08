@@ -7,17 +7,21 @@ type BookingHeaderProps = {
   backTo?: string; // opcional: sem ele, a seta não aparece
   title?: string; // texto grande ao lado do logo
   action?: ReactNode; // opcional: algo fixo na direita (ex.: botão Sair)
+  wide?: boolean; // telas da cliente: no computador, acompanha o layout de 2 colunas
 };
 
 export function BookingHeader({
   backTo,
   title = "Agendar",
   action,
+  wide = false,
 }: BookingHeaderProps) {
   const { business } = useBusiness();
   return (
     <header className="border-b border-line bg-background">
-      <div className="mx-auto flex max-w-md items-center gap-3 px-4 py-3">
+      <div
+        className={`mx-auto flex max-w-md items-center gap-3 px-4 py-3 ${wide ? "lg:max-w-5xl lg:px-8" : ""}`}
+      >
         {backTo && (
           <Link
             to={backTo}
