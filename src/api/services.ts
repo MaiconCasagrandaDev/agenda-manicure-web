@@ -6,6 +6,7 @@ export type Service = {
     priceIsStartingAt: boolean;
     durationMinutes: number;
     imageUrl: string | null;
+    featured: boolean; // aparece em "Serviços em destaque" na tela Início
 };
 
 // Endereço da API, lido do .env

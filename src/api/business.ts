@@ -17,6 +17,9 @@ export type Business = {
     instagram: string | null; // sem o @
     address: string | null;
     coverImageUrl: string | null;
+    tagline: string | null;
+    about: string | null; // parágrafos separados por linha em branco
+    aboutImageUrl: string | null;
     theme: Theme;
     hours: WorkingHours[];
     closedUntil: string | null; // bloqueio (férias, folga) valendo agora: até quando
