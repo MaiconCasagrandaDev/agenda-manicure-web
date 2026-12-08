@@ -88,13 +88,13 @@ export function PendingPage() {
 
       {loading && <p className="mt-6 text-muted">Carregando pedidos...</p>}
       {error && (
-        <p role="alert" className="mt-4 text-sm text-primary">
+        <p role="alert" className="mt-4 text-sm text-danger">
           {error}
         </p>
       )}
 
       {!loading && appointments.length === 0 && (
-        <div className="mt-8 rounded-2xl border-2 border-dashed border-soft p-6 text-center text-muted">
+        <div className="mt-8 rounded-2xl border border-dashed border-line p-6 text-center text-muted">
           Nenhum pedido esperando confirmação.
         </div>
       )}
@@ -128,7 +128,7 @@ export function PendingPage() {
                       <button
                         type="button"
                         onClick={() => dismiss(a.id)}
-                        className="rounded-xl border-2 border-soft px-5 py-3 font-semibold text-ink transition hover:border-primary"
+                        className="rounded-xl border border-line px-5 py-3 font-semibold text-ink transition hover:border-primary"
                       >
                         Ok
                       </button>
@@ -153,7 +153,7 @@ export function PendingPage() {
                       <button
                         type="button"
                         onClick={() => setDecliningId(null)}
-                        className="flex-1 rounded-xl border-2 border-soft py-3 font-semibold text-ink transition hover:border-primary"
+                        className="flex-1 rounded-xl border border-line py-3 font-semibold text-ink transition hover:border-primary"
                       >
                         Voltar
                       </button>
@@ -173,7 +173,7 @@ export function PendingPage() {
                     <button
                       type="button"
                       onClick={() => setDecliningId(a.id)}
-                      className="flex-1 rounded-xl border-2 border-soft py-3 font-semibold text-ink transition hover:border-primary"
+                      className="flex-1 rounded-xl border border-line py-3 font-semibold text-ink transition hover:border-primary"
                     >
                       Recusar
                     </button>

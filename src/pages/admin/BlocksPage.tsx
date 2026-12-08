@@ -104,13 +104,13 @@ export function BlocksPage() {
 
       {loading && <p className="mt-6 text-muted">Carregando bloqueios...</p>}
       {error && (
-        <p role="alert" className="mt-4 text-sm text-primary">
+        <p role="alert" className="mt-4 text-sm text-danger">
           {error}
         </p>
       )}
 
       {!loading && !error && blocks.length === 0 && (
-        <div className="mt-6 rounded-2xl border-2 border-dashed border-soft p-6 text-center text-muted">
+        <div className="mt-6 rounded-2xl border border-dashed border-line p-6 text-center text-muted">
           Nenhum bloqueio. Todos os horários do expediente estão abertos.
         </div>
       )}
@@ -124,7 +124,7 @@ export function BlocksPage() {
           <ul className="mt-2 space-y-3">
             {items.map((b) => (
               <li key={b.id}>
-                <article className="rounded-2xl border-2 border-soft bg-surface p-4">
+                <article className="rounded-2xl border border-line bg-surface p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-semibold text-ink">{describe(b)}</p>
@@ -162,7 +162,7 @@ export function BlocksPage() {
                         <button
                           type="button"
                           onClick={() => setConfirmingId(null)}
-                          className="flex-1 rounded-xl border-2 border-soft py-3 font-semibold text-ink transition hover:border-primary"
+                          className="flex-1 rounded-xl border border-line py-3 font-semibold text-ink transition hover:border-primary"
                         >
                           Voltar
                         </button>

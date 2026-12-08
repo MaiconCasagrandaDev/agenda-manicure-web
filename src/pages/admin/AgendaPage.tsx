@@ -173,7 +173,7 @@ export function AgendaPage() {
                 <button
                   type="button"
                   onClick={() => dismiss(a.id)}
-                  className="rounded-xl border-2 border-soft px-5 py-3 font-semibold text-ink transition hover:border-primary"
+                  className="rounded-xl border border-line px-5 py-3 font-semibold text-ink transition hover:border-primary"
                 >
                   Ok
                 </button>
@@ -198,7 +198,7 @@ export function AgendaPage() {
                   type="button"
                   disabled={busyId === a.id}
                   onClick={() => handleCancel(a, false)}
-                  className="rounded-xl border-2 border-soft py-3 font-semibold text-ink transition hover:border-primary disabled:opacity-50"
+                  className="rounded-xl border border-line py-3 font-semibold text-ink transition hover:border-primary disabled:opacity-50"
                 >
                   A cliente pediu para cancelar · liberar horário
                 </button>
@@ -226,7 +226,7 @@ export function AgendaPage() {
               <button
                 type="button"
                 onClick={() => setCancelingId(a.id)}
-                className="flex-1 rounded-xl border-2 border-soft py-3 font-semibold text-ink transition hover:border-primary"
+                className="flex-1 rounded-xl border border-line py-3 font-semibold text-ink transition hover:border-primary"
               >
                 Cancelar
               </button>
@@ -248,7 +248,7 @@ export function AgendaPage() {
           aria-label="Dia anterior"
           disabled={date <= minDate}
           onClick={() => goTo(addDaysToDate(date, -1))}
-          className="rounded-xl border-2 border-soft px-4 py-2 text-xl text-ink transition hover:border-primary disabled:cursor-not-allowed disabled:opacity-30"
+          className="rounded-xl border border-line px-4 py-2 text-xl text-ink transition hover:border-primary disabled:cursor-not-allowed disabled:opacity-30"
         >
           ‹
         </button>
@@ -275,7 +275,7 @@ export function AgendaPage() {
           aria-label="Próximo dia"
           disabled={date >= maxDate}
           onClick={() => goTo(addDaysToDate(date, 1))}
-          className="rounded-xl border-2 border-soft px-4 py-2 text-xl text-ink transition hover:border-primary disabled:cursor-not-allowed disabled:opacity-30"
+          className="rounded-xl border border-line px-4 py-2 text-xl text-ink transition hover:border-primary disabled:cursor-not-allowed disabled:opacity-30"
         >
           ›
         </button>
@@ -290,13 +290,13 @@ export function AgendaPage() {
 
       {loading && <p className="mt-6 text-muted">Carregando agenda...</p>}
       {error && (
-        <p role="alert" className="mt-4 text-sm text-primary">
+        <p role="alert" className="mt-4 text-sm text-danger">
           {error}
         </p>
       )}
 
       {!loading && appointments.length === 0 && (
-        <div className="mt-6 rounded-2xl border-2 border-dashed border-soft p-6 text-center text-muted">
+        <div className="mt-6 rounded-2xl border border-dashed border-line p-6 text-center text-muted">
           Nenhum horário confirmado neste dia.
         </div>
       )}

@@ -48,7 +48,7 @@ export function AdminLayout() {
     }
   }
 
-  if (error) return <p className="mx-auto max-w-md px-4 pt-8 text-primary">{error}</p>;
+  if (error) return <p className="mx-auto max-w-md px-4 pt-8 text-danger">{error}</p>;
   if (checking) return <p className="mx-auto max-w-md px-4 pt-8 text-muted">Carregando...</p>;
 
   const context: AdminOutletContext = { setPendingCount };
@@ -74,7 +74,7 @@ export function AdminLayout() {
       </main>
 
       {/* Barra de abas fixa embaixo */}
-      <nav aria-label="Painel" className="fixed inset-x-0 bottom-0 border-t border-soft bg-surface">
+      <nav aria-label="Painel" className="fixed inset-x-0 bottom-0 border-t border-line bg-surface">
         <div className="mx-auto grid max-w-md grid-cols-3">
           {TABS.map((tab) => (
             <NavLink

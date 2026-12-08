@@ -40,7 +40,7 @@ const TIMES = Array.from({ length: 29 }, (_, i) => {
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const inputClass =
-  "mt-1 w-full rounded-xl border-2 border-soft bg-surface px-3 py-3 text-ink focus:border-primary focus:outline-none";
+  "mt-1 w-full rounded-xl border border-line bg-surface px-3 py-3 text-ink focus:border-primary focus:outline-none";
 
 // "Segunda, 26/10 · 14:00"
 function whenText(c: BlockedClient) {
@@ -165,7 +165,7 @@ export function NewBlockPage() {
             const message = c.status === "PENDING" ? declineMessage(c) : cancellationMessage(c);
             const done = notified.includes(c.id);
             return (
-              <li key={c.id} className="rounded-2xl border-2 border-soft bg-surface p-4">
+              <li key={c.id} className="rounded-2xl border border-line bg-surface p-4">
                 <p className="font-semibold text-ink">{c.customerName}</p>
                 <p className="mt-0.5 text-sm text-muted">
                   {whenText(c)} · {servicesText(c)}
@@ -178,7 +178,7 @@ export function NewBlockPage() {
                   onClick={() => setNotified((ids) => (ids.includes(c.id) ? ids : [...ids, c.id]))}
                   className={`mt-3 block rounded-xl py-3 text-center font-semibold transition ${
                     done
-                      ? "border-2 border-soft text-muted"
+                      ? "border border-line text-muted"
                       : "bg-primary text-white hover:bg-primary-hover"
                   }`}
                 >
@@ -192,7 +192,7 @@ export function NewBlockPage() {
         <button
           type="button"
           onClick={() => navigate("/admin/bloqueios")}
-          className="mt-6 w-full rounded-xl border-2 border-soft py-3 font-semibold text-ink transition hover:border-primary"
+          className="mt-6 w-full rounded-xl border border-line py-3 font-semibold text-ink transition hover:border-primary"
         >
           Concluir
         </button>
@@ -217,12 +217,12 @@ export function NewBlockPage() {
         </h1>
         <p className="mt-1 text-muted">{summary}</p>
 
-        <div className="mt-5 rounded-2xl border-2 border-primary bg-surface p-4">
+        <div className="mt-5 rounded-2xl border border-primary bg-surface p-4">
           <p className="text-sm text-ink">
             Para bloquear, {n === 1 ? "esse horário será cancelado" : "esses horários serão cancelados"}.
             Depois você avisa cada cliente no WhatsApp.
           </p>
-          <ul className="mt-4 divide-y-2 divide-soft">
+          <ul className="mt-4 divide-y divide-line">
             {conflicts.map((c) => (
               <li key={c.id} className="py-3 first:pt-0 last:pb-0">
                 <p className="font-semibold text-ink">
@@ -242,7 +242,7 @@ export function NewBlockPage() {
         </div>
 
         {error && (
-          <p role="alert" className="mt-4 text-sm text-primary">
+          <p role="alert" className="mt-4 text-sm text-danger">
             {error}
           </p>
         )}
@@ -260,7 +260,7 @@ export function NewBlockPage() {
             type="button"
             disabled={saving}
             onClick={() => setConflicts(null)}
-            className="w-full rounded-xl border-2 border-soft py-3 font-semibold text-ink transition hover:border-primary disabled:opacity-50"
+            className="w-full rounded-xl border border-line py-3 font-semibold text-ink transition hover:border-primary disabled:opacity-50"
           >
             Voltar
           </button>
@@ -296,10 +296,10 @@ export function NewBlockPage() {
                 type="button"
                 aria-pressed={kind === k.value}
                 onClick={() => setKind(k.value)}
-                className={`rounded-full border-2 px-4 py-2 text-sm font-semibold transition ${
+                className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
                   kind === k.value
                     ? "border-primary bg-primary text-white"
-                    : "border-soft bg-surface text-ink hover:border-primary"
+                    : "border-line bg-surface text-ink hover:border-primary"
                 }`}
               >
                 {k.label}
@@ -385,13 +385,13 @@ export function NewBlockPage() {
         </label>
 
         {error && (
-          <p role="alert" className="text-sm text-primary">
+          <p role="alert" className="text-sm text-danger">
             {error}
           </p>
         )}
 
         {/* Resumo + botão */}
-        <div className="rounded-2xl border-2 border-soft bg-surface p-4">
+        <div className="rounded-2xl border border-line bg-surface p-4">
           <p className="font-semibold text-ink">{summary ?? "Confira as datas e horários"}</p>
           <button
             type="submit"

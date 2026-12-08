@@ -71,7 +71,7 @@ export function LoginPage() {
 
             {/* role="alert" faz o leitor de tela anunciar o erro assim que aparece */}
             {error && (
-            <p role="alert" className="text-sm text-primary">
+            <p role="alert" className="text-sm text-danger">
                 {error}
             </p>
             )}
