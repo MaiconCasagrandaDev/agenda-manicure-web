@@ -9,12 +9,14 @@ import { ApiError } from "../../api/errors";
 import { AppointmentCard } from "../../components/AppointmentCard";
 import { confirmationMessage, declineMessage, whatsappLink } from "../../lib/whatsapp";
 import type { AdminOutletContext } from "./AdminLayout";
+import { useBusiness } from "../../business/BusinessContext";
 
 // Depois de confirmar/recusar, o card fica na tela com o botão do WhatsApp
 type Done = { kind: "confirmed" | "declined"; appointment: AdminAppointment };
 
 export function PendingPage() {
   const { setPendingCount } = useOutletContext<AdminOutletContext>();
+  const { business } = useBusiness();
   const navigate = useNavigate();
 
   const [appointments, setAppointments] = useState<AdminAppointment[]>([]);
@@ -116,7 +118,7 @@ export function PendingPage() {
                         href={whatsappLink(
                           a.client.phone,
                           result.kind === "confirmed"
-                            ? confirmationMessage(result.appointment)
+                            ? confirmationMessage(result.appointment, business.name)
                             : declineMessage(result.appointment),
                         )}
                         target="_blank"

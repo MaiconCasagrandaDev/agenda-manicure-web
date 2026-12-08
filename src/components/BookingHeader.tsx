@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { ChevronLeft } from "lucide-react";
-import { SALON_NAME } from "../config";
+import { useBusiness } from "../business/BusinessContext";
 import type { ReactNode } from "react";
 
 type BookingHeaderProps = {
@@ -14,6 +14,7 @@ export function BookingHeader({
   title = "Agendar",
   action,
 }: BookingHeaderProps) {
+  const { business } = useBusiness();
   return (
     <header className="border-b border-line bg-background">
       <div className="mx-auto flex max-w-md items-center gap-3 px-4 py-3">
@@ -33,12 +34,12 @@ export function BookingHeader({
           aria-hidden="true"
           className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-base font-semibold text-primary"
         >
-          {SALON_NAME.charAt(0)}
+          {business.name.charAt(0)}
         </div>
 
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs font-medium uppercase tracking-wider text-muted">
-            {SALON_NAME}
+            {business.name}
           </p>
           <p className="text-lg font-semibold leading-tight text-ink">{title}</p>
         </div>

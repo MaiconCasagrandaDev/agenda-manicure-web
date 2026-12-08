@@ -21,6 +21,7 @@ import {
   whatsappLink,
 } from "../../lib/whatsapp";
 import type { AdminOutletContext } from "./AdminLayout";
+import { useBusiness } from "../../business/BusinessContext";
 
 const DAYS_BACK = 30; // histórico: até 30 dias atrás
 const DAYS_AHEAD = 30; // mesmo limite da agenda das clientes
@@ -32,6 +33,7 @@ function isPast(a: AdminAppointment) {
 
 export function AgendaPage() {
   const { setPendingCount } = useOutletContext<AdminOutletContext>();
+  const { business } = useBusiness();
   const navigate = useNavigate();
   const today = todayInBrazil();
   const minDate = addDaysToDate(today, -DAYS_BACK);
@@ -91,7 +93,7 @@ export function AgendaPage() {
       const updated = await updateAppointment(a.id, "cancel", { blockSlot });
       setCancelingId(null);
       if (blockSlot) {
-        // A Carol não pode atender: a cliente precisa ser avisada
+        // A profissional não pode atender: a cliente precisa ser avisada
         setCanceled((current) => ({ ...current, [a.id]: updated }));
       } else {
         // A cliente que pediu: ela já sabe, o card só sai da agenda
@@ -215,7 +217,7 @@ export function AgendaPage() {
             // Normal: lembrar ou cancelar
             <>
               <a
-                href={whatsappLink(a.client.phone, reminderMessage(a))}
+                href={whatsappLink(a.client.phone, reminderMessage(a, business.name))}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => handleReminder(a)}

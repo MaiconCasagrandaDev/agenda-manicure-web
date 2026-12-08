@@ -21,6 +21,64 @@
     --color-success: #16a34a;    /* "Aberto agora" */
 }
 
+/*
+  Outros temas (escolhidos em "Meu negócio"). O BusinessProvider coloca
+  <html data-theme="rose">, e só as variáveis de cor mudam: todas as classes
+  (bg-primary, border-line...) acompanham sozinhas. Nude é o padrão acima.
+  Contraste de cada tema conferido em WCAG AA (mínimo 4.5:1).
+*/
+:root[data-theme="rose"] {
+    --color-background: #fffbfa;
+    --color-tint: #fcf0ef;
+    --color-soft: #f5dcda;
+    --color-line: #f0dedc;
+    --color-primary: #b04a62;
+    --color-primary-hover: #963e53;
+    --color-ink: #2e2226;
+    --color-muted: #7d6a6e;
+}
+
+:root[data-theme="peach"] {
+    --color-background: #fffaf7;
+    --color-tint: #ffefe8;
+    --color-soft: #fad9cb;
+    --color-line: #f5e0d6;
+    --color-primary: #a84a32;
+    --color-primary-hover: #8f3f2a;
+    --color-ink: #2d221e;
+    --color-muted: #76655e;
+}
+
+:root[data-theme="sage"] {
+    --color-background: #fafcfa;
+    --color-tint: #eef4ef;
+    --color-soft: #d6e4d9;
+    --color-line: #dce7df;
+    --color-primary: #476e54;
+    --color-primary-hover: #3b5c46;
+    --color-ink: #1f2a23;
+    --color-muted: #5f6e64;
+}
+
+:root[data-theme="graphite"] {
+    --color-background: #fafaf9;
+    --color-tint: #f5f5f4;
+    --color-soft: #e7e5e4;
+    --color-line: #e7e5e4;
+    --color-primary: #1c1917;
+    --color-primary-hover: #44403c;
+    --color-ink: #1c1917;
+    --color-muted: #716a65;
+}
+
+/* Faixas com rolagem lateral (datas, serviços) sem a barra aparecendo */
+@utility scrollbar-none {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
 body {
     background-color: var(--color-background);
     color: var(--color-ink);

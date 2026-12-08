@@ -1,4 +1,3 @@
-import { SALON_NAME } from "../config";
 import { formatLongDate, formatTime } from "./format";
 
 // O que as mensagens usam. Serve para os agendamentos (Pedidos/Agenda)
@@ -26,9 +25,9 @@ function services(a: MessageData) {
   return a.items.map((i) => i.serviceName).join(", ");
 }
 
-export function confirmationMessage(a: MessageData) {
+export function confirmationMessage(a: MessageData, salonName: string) {
   return [
-    `Oi, ${firstName(a.customerName)}! Seu horário no ${SALON_NAME} está confirmado ✅`,
+    `Oi, ${firstName(a.customerName)}! Seu horário no ${salonName} está confirmado ✅`,
     "",
     `📅 ${when(a)}`,
     `💅 ${services(a)}`,
@@ -45,9 +44,9 @@ export function declineMessage(a: MessageData) {
   ].join("\n");
 }
 
-export function reminderMessage(a: MessageData) {
+export function reminderMessage(a: MessageData, salonName: string) {
   return [
-    `Oi, ${firstName(a.customerName)}! Passando para lembrar do seu horário no ${SALON_NAME} 💅`,
+    `Oi, ${firstName(a.customerName)}! Passando para lembrar do seu horário no ${salonName} 💅`,
     "",
     `📅 ${when(a)}`,
     `💅 ${services(a)}`,
