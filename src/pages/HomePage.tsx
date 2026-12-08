@@ -13,6 +13,7 @@ import {
 import { getServices, type Service } from "../api/services";
 import type { Business } from "../api/business";
 import { useBooking } from "../booking/BookingContext";
+import { SiteFooter } from "../components/SiteFooter";
 import { useBusiness } from "../business/BusinessContext";
 import { formatDuration, formatPrice } from "../lib/format";
 import { nowInBrazil, openStatus, weekSchedule } from "../lib/hours";
@@ -21,21 +22,9 @@ import { whatsappLink } from "../lib/whatsapp";
 // Quantos serviços aparecem em "Serviços em destaque"
 const FEATURED_LIMIT = 6;
 
-// Lucide não tem ícones de marcas: o símbolo do Instagram desenhado à mão
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className={className} aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
-    </svg>
-  );
-}
-
-// Links externos gratuitos: Google Maps (Maps URLs), wa.me e Instagram
+// Links externos gratuitos: Google Maps (Maps URLs) e wa.me
 const mapsLink = (address: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-const instagramLink = (user: string) => `https://www.instagram.com/${user}/`;
 const helloLink = (b: Business) => whatsappLink(b.whatsapp, `Olá! Vim pelo site do ${b.name} 😊`);
 
 // Botão principal da página
@@ -84,7 +73,7 @@ function Hero({ business }: { business: Business }) {
   const status = openStatus(business.hours, business.closedUntil);
   return (
     <header className="lg:mx-auto lg:max-w-6xl lg:px-8 lg:pt-8">
-      <div className="relative h-[30rem] overflow-hidden bg-soft lg:h-[34rem] lg:rounded-3xl">
+      <div className="relative h-120 overflow-hidden bg-soft lg:h-136 lg:rounded-3xl">
         {business.coverImageUrl && (
           <img
             src={business.coverImageUrl}
@@ -94,7 +83,7 @@ function Hero({ business }: { business: Business }) {
           />
         )}
         {/* Escurece a parte de baixo para o texto branco ficar legível */}
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/75 via-black/30 to-transparent" />
 
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-md px-5 pb-7 lg:max-w-none lg:px-12 lg:pb-12">
           <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-sm font-medium text-ink">
@@ -134,7 +123,7 @@ function About({ business }: { business: Business }) {
   return (
     <section aria-labelledby="home-about" className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
       {image && (
-        <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-soft lg:aspect-[4/5]">
+        <div className="aspect-4/3 overflow-hidden rounded-3xl bg-soft lg:aspect-4/5">
           <img src={image} alt="" loading="lazy" className="size-full object-cover" />
         </div>
       )}
@@ -181,7 +170,7 @@ function FeaturedServices({ services, onPick }: { services: Service[]; onPick: (
               onClick={() => onPick(s)}
               className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface text-left transition hover:border-primary focus-visible:outline-2 focus-visible:outline-primary"
             >
-              <div className="aspect-square w-full overflow-hidden bg-tint lg:aspect-[4/3]">
+              <div className="aspect-square w-full overflow-hidden bg-tint lg:aspect-4/3">
                 {s.imageUrl ? (
                   <img
                     src={s.imageUrl}
@@ -336,11 +325,6 @@ function FinalCall({ business }: { business: Business }) {
         <OutlineLink href={helloLink(business)} icon={<MessageCircle className="size-5" aria-hidden="true" />}>
           WhatsApp
         </OutlineLink>
-        {business.instagram && (
-          <OutlineLink href={instagramLink(business.instagram)} icon={<InstagramIcon className="size-5" />}>
-            Instagram
-          </OutlineLink>
-        )}
       </div>
     </section>
   );
@@ -393,9 +377,7 @@ export function HomePage() {
         <FinalCall business={business} />
       </main>
 
-      <footer className="border-t border-line py-6 pb-28 text-center text-sm text-muted lg:pb-6">
-        {business.name}
-      </footer>
+      <SiteFooter />
 
       {/* Celular: botão fixo embaixo (no computador ele está na capa e no fim) */}
       <div className="fixed inset-x-0 bottom-0 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
