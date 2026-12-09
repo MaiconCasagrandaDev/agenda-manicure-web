@@ -9,9 +9,9 @@ Imagens de demonstração do site. Ficam em `public/images/` e o banco guarda o 
 | 1 | `capa.webp` | Capa da tela Início | ✅ pronta |
 | 2 | `servicos/mao.webp` | Mão | ✅ pronta |
 | 3 | `servicos/pe.webp` | Pé | ✅ pronta |
-| 4 | `servicos/pe-e-mao.webp` | Pé e mão | ⏳ falta |
-| 5 | `servicos/esmaltacao-gel.webp` | Esmaltação em gel | ⏳ falta |
-| 6 | `servicos/blindagem.webp` | Blindagem | ⏳ falta |
+| 4 | `servicos/pe-e-mao.webp` | Pé e mão | ✅ pronta |
+| 5 | `servicos/esmaltacao-gel.webp` | Esmaltação em gel | ✅ pronta |
+| 6 | `servicos/blindagem.webp` | Blindagem | ✅ pronta |
 | 7 | `servicos/spa-dos-pes.webp` | Spa dos pés | ⏳ falta |
 | 8 | `servicos/alongamento-fibra.webp` | Alongamento em fibra de vidro | ⏳ falta |
 | 9 | `servicos/alongamento-gel.webp` | Alongamento em gel | ⏳ falta |
@@ -21,7 +21,7 @@ Imagens de demonstração do site. Ficam em `public/images/` e o banco guarda o 
 | 13 | `servicos/nail-art.webp` | Nail art | ⏳ falta |
 
 Para continuar no ChatGPT: cole o **prompt mestre** (Opção A) numa conversa nova e diga
-"Já tenho as imagens 1 a 3. Gere a imagem 4. Depois, a cada 'próxima', gere a seguinte."
+"Já tenho as imagens 1 a 6. Gere a imagem 7. Depois, a cada 'próxima', gere a seguinte."
 
 Salve os PNG em `public/images/servicos/` com qualquer nome e peça ao Claude para converter
 (WebP, 800×800 serviços / 1600×900 capa, recorte central, qualidade 80).
