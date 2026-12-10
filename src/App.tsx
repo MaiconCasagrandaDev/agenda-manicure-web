@@ -11,6 +11,7 @@ import { PendingPage } from "./pages/admin/PendingPage";
 import { AgendaPage } from "./pages/admin/AgendaPage";
 import { BlocksPage } from "./pages/admin/BlocksPage";
 import { NewBlockPage } from "./pages/admin/NewBlockPage";
+import { SettingsPage } from "./pages/admin/SettingsPage";
 
 function App() {
   const { pathname } = useLocation();
@@ -33,6 +34,7 @@ function App() {
           <Route path="agenda" element={<AgendaPage />} />
           <Route path="bloqueios" element={<BlocksPage />} />
           <Route path="bloqueios/novo" element={<NewBlockPage />} />
+          <Route path="ajustes" element={<SettingsPage />} />
         </Route>
       </Routes>
     </>

@@ -12,6 +12,7 @@ const TABS = [
   { to: "/admin", label: "Pedidos", end: true }, // end: só fica ativa em /admin exato
   { to: "/admin/agenda", label: "Agenda", end: false },
   { to: "/admin/bloqueios", label: "Bloqueios", end: false },
+  { to: "/admin/ajustes", label: "Ajustes", end: false }, // abre direto em "Meu negócio"
 ];
 
 export function AdminLayout() {
@@ -75,7 +76,7 @@ export function AdminLayout() {
 
       {/* Barra de abas fixa embaixo */}
       <nav aria-label="Painel" className="fixed inset-x-0 bottom-0 border-t border-line bg-surface">
-        <div className="mx-auto grid max-w-md grid-cols-3">
+        <div className="mx-auto grid max-w-md grid-cols-4">
           {TABS.map((tab) => (
             <NavLink
               key={tab.to}
@@ -98,7 +99,7 @@ export function AdminLayout() {
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-8 top-0 h-0.5 rounded-full bg-primary"
+                      className="absolute inset-x-5 top-0 h-0.5 rounded-full bg-primary"
                     />
                   )}
                 </>
