@@ -272,12 +272,34 @@ function HoursAndPlace({ business }: { business: Business }) {
           {week.map((row) => {
             const isToday = row.weekdays.includes(today);
             return (
-              <div key={row.label} className="flex items-start justify-between gap-4 px-4 py-3">
-                <dt className={isToday ? "font-semibold text-ink" : "text-muted"}>
-                  {row.label}
-                  {isToday && <span className="ml-2 rounded-full bg-tint px-2 py-0.5 text-xs font-semibold text-primary">hoje</span>}
+              <div key={row.label} className="flex items-start justify-between gap-3 px-4 py-3">
+                {/* O nome do dia nunca quebra; se faltar espaço, só o selo "hoje" desce */}
+                <dt
+                  className={`flex flex-wrap items-center gap-x-2 gap-y-1 ${isToday ? "font-semibold text-ink" : "text-muted"}`}
+                >
+                  <span className="whitespace-nowrap">{row.label}</span>
+                  {isToday && (
+                    <span className="rounded-full bg-tint px-2 py-0.5 text-xs font-semibold text-primary">hoje</span>
+                  )}
                 </dt>
-                <dd className={`text-right tabular-nums text-ink ${isToday ? "font-semibold" : ""}`}>{row.text}</dd>
+                {/* Cada intervalo inteiro numa linha: empilhados no celular, lado a lado com "·" a partir de sm */}
+                <dd
+                  className={`flex shrink-0 flex-col items-end tabular-nums text-ink sm:flex-row sm:gap-1.5 ${isToday ? "font-semibold" : ""}`}
+                >
+                  {row.text.split(" · ").map((block, i) => (
+                    <span key={block} className="whitespace-nowrap">
+                      {i > 0 && (
+                        <>
+                          <span className="sr-only">e </span>
+                          <span className="hidden text-muted sm:inline" aria-hidden="true">
+                            ·{" "}
+                          </span>
+                        </>
+                      )}
+                      {block}
+                    </span>
+                  ))}
+                </dd>
               </div>
             );
           })}
