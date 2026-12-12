@@ -12,16 +12,16 @@ Imagens de demonstração do site. Ficam em `public/images/` e o banco guarda o 
 | 4 | `servicos/pe-e-mao.webp` | Pé e mão | ✅ pronta |
 | 5 | `servicos/esmaltacao-gel.webp` | Esmaltação em gel | ✅ pronta |
 | 6 | `servicos/blindagem.webp` | Blindagem | ✅ pronta |
-| 7 | `servicos/spa-dos-pes.webp` | Spa dos pés | ⏳ falta |
-| 8 | `servicos/alongamento-fibra.webp` | Alongamento em fibra de vidro | ⏳ falta |
-| 9 | `servicos/alongamento-gel.webp` | Alongamento em gel | ⏳ falta |
-| 10 | `servicos/manutencao-alongamento.webp` | Manutenção do alongamento | ⏳ falta |
+| 7 | `servicos/spa-dos-pes.webp` | Spa dos pés | ✅ pronta |
+| 8 | `servicos/alongamento-fibra.webp` | Alongamento em fibra de vidro | ✅ pronta |
+| 9 | `servicos/alongamento-gel.webp` | Alongamento em gel | ✅ pronta |
+| 10 | `servicos/manutencao-alongamento.webp` | Manutenção do alongamento | ✅ pronta |
 | 11 | `servicos/remocao.webp` | Remoção de gel ou alongamento | ⏳ falta |
 | 12 | `servicos/francesinha.webp` | Francesinha | ⏳ falta |
 | 13 | `servicos/nail-art.webp` | Nail art | ⏳ falta |
 
 Para continuar no ChatGPT: cole o **prompt mestre** (Opção A) numa conversa nova e diga
-"Já tenho as imagens 1 a 6. Gere a imagem 7. Depois, a cada 'próxima', gere a seguinte."
+"Já tenho as imagens 1 a 10. Gere a imagem 11. Depois, a cada 'próxima', gere a seguinte."
 
 Salve os PNG em `public/images/servicos/` com qualquer nome e peça ao Claude para converter
 (WebP, 800×800 serviços / 1600×900 capa, recorte central, qualidade 80).
