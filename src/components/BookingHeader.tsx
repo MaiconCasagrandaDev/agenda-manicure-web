@@ -8,6 +8,8 @@ type BookingHeaderProps = {
   title?: string; // texto grande ao lado do logo
   action?: ReactNode; // opcional: algo fixo na direita (ex.: botão Sair)
   wide?: boolean; // telas da cliente: no computador, acompanha o layout de 2 colunas
+  panel?: boolean; // painel: no computador, ocupa a largura do painel
+  nav?: ReactNode; // painel: abas no meio do cabeçalho (só no computador)
 };
 
 export function BookingHeader({
@@ -15,12 +17,14 @@ export function BookingHeader({
   title = "Agendar",
   action,
   wide = false,
+  panel = false,
+  nav,
 }: BookingHeaderProps) {
   const { business } = useBusiness();
   return (
     <header className="border-b border-line bg-background">
       <div
-        className={`mx-auto flex max-w-md items-center gap-3 px-4 py-3 ${wide ? "lg:max-w-5xl lg:px-8" : ""}`}
+        className={`mx-auto flex max-w-md items-center gap-3 px-4 py-3 ${wide ? "lg:max-w-5xl lg:px-8" : ""} ${panel ? "lg:max-w-6xl lg:px-8" : ""}`}
       >
         {backTo && (
           <Link
@@ -47,6 +51,8 @@ export function BookingHeader({
           </p>
           <p className="text-lg font-semibold leading-tight text-ink">{title}</p>
         </div>
+
+        {nav}
 
         {action && <div className="shrink-0">{action}</div>}
       </div>

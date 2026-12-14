@@ -96,3 +96,60 @@ export function addDaysToDate(date: string, days: number) {
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
+
+// ---------- Mês (calendário do painel) ----------
+
+const MONTHS = [
+  "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+  "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
+];
+
+// "2026-12-16" → 3 (0 = domingo)
+export function weekdayOf(date: string) {
+  return new Date(`${date}T12:00:00Z`).getUTCDay();
+}
+
+// "2026-12-16" → "2026-12"
+export const monthOf = (date: string) => date.slice(0, 7);
+
+// "2026-12" + 1 → "2027-01"
+export function addMonths(month: string, n: number) {
+  const d = new Date(`${month}-01T12:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() + n);
+  return d.toISOString().slice(0, 7);
+}
+
+// "2026-12" → "Dezembro de 2026"
+export function monthTitle(month: string) {
+  return `${MONTHS[Number(month.slice(5, 7)) - 1]} de ${month.slice(0, 4)}`;
+}
+
+// "2026-12" → "Dezembro"
+export const monthName = (month: string) => MONTHS[Number(month.slice(5, 7)) - 1];
+
+// "2026-12-16" → "16 de dezembro"
+export function dayAndMonth(date: string) {
+  return `${Number(date.slice(8, 10))} de ${monthName(date).toLowerCase()}`;
+}
+
+// Semanas do mês (domingo a sábado), com os dias de fora do mês para completar
+export function monthWeeks(month: string): string[][] {
+  const first = `${month}-01`;
+  let day = addDaysToDate(first, -weekdayOf(first)); // volta até o domingo
+  const weeks: string[][] = [];
+  while (weeks.length === 0 || monthOf(day) === month) {
+    const week: string[] = [];
+    for (let i = 0; i < 7; i++) {
+      week.push(day);
+      day = addDaysToDate(day, 1);
+    }
+    weeks.push(week);
+  }
+  return weeks;
+}
+
+// Os 7 dias (domingo a sábado) da semana do dia
+export function weekOf(date: string): string[] {
+  const sunday = addDaysToDate(date, -weekdayOf(date));
+  return Array.from({ length: 7 }, (_, i) => addDaysToDate(sunday, i));
+}

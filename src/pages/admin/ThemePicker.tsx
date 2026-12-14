@@ -25,7 +25,8 @@ type Props = {
 // o painel e o site continuam no tema salvo até ela clicar em Salvar.
 export function ThemePicker({ value, onChange, name, tagline }: Props) {
   return (
-    <div className="space-y-5">
+    // Computador: opções à esquerda, prévia à direita
+    <div className="space-y-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
       {/* fieldset + radio de verdade: setas do teclado e leitor de tela funcionam sozinhos */}
       <fieldset>
         <legend className="sr-only">Tema do site</legend>

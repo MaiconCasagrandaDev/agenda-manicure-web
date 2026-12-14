@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { getMe, logout } from "../../api/admin";
 import { BookingHeader } from "../../components/BookingHeader";
 import type { Dispatch, SetStateAction } from "react";
@@ -15,8 +15,47 @@ const TABS = [
   { to: "/admin/ajustes", label: "Ajustes", end: false }, // abre direto em "Meu negócio"
 ];
 
+// As mesmas abas em dois lugares: embaixo no celular, no cabeçalho no computador
+function Tabs({ pendingCount, placement }: { pendingCount: number; placement: "bottom" | "top" }) {
+  const top = placement === "top";
+  return (
+    <>
+      {TABS.map((tab) => (
+        <NavLink
+          key={tab.to}
+          to={tab.to}
+          end={tab.end}
+          className={({ isActive }) =>
+            `relative text-center text-sm font-semibold transition ${top ? "px-4 py-2.5" : "py-4"}
+            ${isActive ? "text-primary" : "text-muted hover:text-ink"}`
+          }
+        >
+          {({ isActive }) => (
+            <>
+              {tab.label}
+              {tab.label === "Pedidos" && pendingCount > 0 && (
+                <span className="ml-1.5 inline-flex size-5 items-center justify-center rounded-full bg-primary text-xs text-white">
+                  {pendingCount}
+                </span>
+              )}
+              {/* Risquinho na aba ativa: em cima (celular) ou embaixo (computador) */}
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className={`absolute h-0.5 rounded-full bg-primary ${top ? "inset-x-3 -bottom-3" : "inset-x-5 top-0"}`}
+                />
+              )}
+            </>
+          )}
+        </NavLink>
+      ))}
+    </>
+  );
+}
+
 export function AdminLayout() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [checking, setChecking] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [pendingCount, setPendingCount] = useState(0);
@@ -54,58 +93,39 @@ export function AdminLayout() {
 
   const context: AdminOutletContext = { setPendingCount };
 
+  // No computador, a Agenda usa a largura toda (mês + dia); as outras abas, uma coluna confortável
+  const wideMain = pathname.startsWith("/admin/agenda") ? "lg:max-w-6xl" : "lg:max-w-2xl";
+
   return (
     <>
       <BookingHeader
         title="Painel"
+        panel
+        nav={
+          <nav aria-label="Painel" className="hidden items-center gap-1 lg:flex">
+            <Tabs pendingCount={pendingCount} placement="top" />
+          </nav>
+        }
         action={
           <button
             type="button"
             onClick={handleLogout}
-            className="text-sm font-semibold text-primary"
+            className="text-sm font-semibold text-primary lg:ml-4"
           >
             Sair
           </button>
         }
       />
 
-      <main className="mx-auto max-w-md px-4 pt-6 pb-28">
-        {/* Aqui entra a aba atual (Pedidos, Agenda ou Bloqueios) */}
+      <main className={`mx-auto max-w-md px-4 pt-6 pb-28 lg:px-8 lg:pt-8 lg:pb-12 ${wideMain}`}>
+        {/* Aqui entra a aba atual (Pedidos, Agenda, Bloqueios ou Ajustes) */}
         <Outlet context={context} />
       </main>
 
-      {/* Barra de abas fixa embaixo */}
-      <nav aria-label="Painel" className="fixed inset-x-0 bottom-0 border-t border-line bg-surface">
+      {/* Celular: barra de abas fixa embaixo */}
+      <nav aria-label="Painel" className="fixed inset-x-0 bottom-0 border-t border-line bg-surface lg:hidden">
         <div className="mx-auto grid max-w-md grid-cols-4">
-          {TABS.map((tab) => (
-            <NavLink
-              key={tab.to}
-              to={tab.to}
-              end={tab.end}
-              className={({ isActive }) =>
-                `relative py-4 text-center text-sm font-semibold transition
-                ${isActive ? "text-primary" : "text-muted hover:text-ink"}`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  {tab.label}
-                  {tab.label === "Pedidos" && pendingCount > 0 && (
-                    <span className="ml-1.5 inline-flex size-5 items-center justify-center rounded-full bg-primary text-xs text-white">
-                      {pendingCount}
-                    </span>
-                  )}
-                  {/* Risquinho em cima da aba ativa */}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-5 top-0 h-0.5 rounded-full bg-primary"
-                    />
-                  )}
-                </>
-              )}
-            </NavLink>
-          ))}
+          <Tabs pendingCount={pendingCount} placement="bottom" />
         </div>
       </nav>
     </>

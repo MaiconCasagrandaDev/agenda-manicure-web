@@ -277,7 +277,7 @@ export function SettingsPage() {
         </Card>
 
         {/* Barra de salvar: gruda embaixo, logo acima das abas do painel */}
-        <div className="sticky bottom-13.25 -mx-4 border-t border-line bg-background/95 px-4 py-3 backdrop-blur">
+        <div className="sticky bottom-13.25 -mx-4 lg:bottom-0 border-t border-line bg-background/95 px-4 py-3 backdrop-blur">
           {submitError && (
             <p role="alert" className="mb-2 text-sm text-danger">
               {submitError}
