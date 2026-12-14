@@ -7,14 +7,16 @@ import {
   type BusinessFieldErrors,
   type BusinessSettings,
 } from "../../api/adminBusiness";
+import type { Theme } from "../../api/business";
 import { ApiError } from "../../api/errors";
 import { useBusiness } from "../../business/BusinessContext";
 import { TextAreaField } from "../../components/TextAreaField";
 import { TextField } from "../../components/TextField";
 import { formatBrazilianMobile, parseBrazilianMobile } from "../../lib/phone";
+import { ThemePicker } from "./ThemePicker";
 
-// Campos de texto que a tela edita. Fotos e tema não aparecem aqui
-// (ficam para depois), mas são devolvidos à API como vieram.
+// Campos que a tela edita. As fotos não aparecem aqui (ficam para depois),
+// mas são devolvidas à API como vieram.
 type Form = {
   name: string;
   professionalName: string;
@@ -23,10 +25,11 @@ type Form = {
   address: string;
   tagline: string;
   about: string;
+  theme: Theme;
 };
 
 // Ordem dos campos na tela: usada para focar o primeiro erro
-const FIELD_ORDER: (keyof Form)[] = ["name", "professionalName", "whatsapp", "instagram", "address", "tagline", "about"];
+const FIELD_ORDER: (keyof Form)[] = ["name", "professionalName", "whatsapp", "instagram", "address", "tagline", "about", "theme"];
 
 function toForm(s: BusinessSettings): Form {
   return {
@@ -37,6 +40,7 @@ function toForm(s: BusinessSettings): Form {
     address: s.address ?? "",
     tagline: s.tagline ?? "",
     about: s.about ?? "",
+    theme: s.theme,
   };
 }
 
@@ -92,7 +96,7 @@ export function SettingsPage() {
   if (!saved || !form) return <p className="text-muted">Carregando...</p>;
 
   // Atualiza um campo e apaga o erro e o "salvo" dele
-  function update(key: keyof Form, value: string) {
+  function update<K extends keyof Form>(key: K, value: Form[K]) {
     setForm((current) => (current ? { ...current, [key]: value } : current));
     setErrors((current) => ({ ...current, [key]: undefined }));
     setJustSaved(false);
@@ -120,7 +124,7 @@ export function SettingsPage() {
     setSaving(true);
     try {
       const result = await saveBusinessSettings({
-        ...saved, // fotos e tema: exatamente como vieram
+        ...saved, // fotos: exatamente como vieram
         name: form.name,
         professionalName: form.professionalName,
         whatsapp: `+55${phoneDigits}`,
@@ -128,12 +132,14 @@ export function SettingsPage() {
         address: form.address || null,
         tagline: form.tagline || null,
         about: form.about || null,
+        theme: form.theme,
       });
       setSaved(result);
       setForm(toForm(result)); // mostra como a API guardou (sem espaços sobrando etc.)
       setErrors({});
       setJustSaved(true);
-      // O site (Início, rodapé, mensagens) passa a usar os dados novos sem recarregar
+      // O site (Início, rodapé, mensagens) passa a usar os dados novos sem recarregar.
+      // O tema também: o BusinessProvider troca o data-theme do <html> e o painel muda de cor
       setBusiness((current) => (current ? { ...current, ...result } : current));
     } catch (err) {
       if (err instanceof BusinessValidationError) {
@@ -258,6 +264,16 @@ export function SettingsPage() {
             error={errors.about}
             hint="Deixe uma linha em branco entre os parágrafos. Vazio: a seção Sobre não aparece."
           />
+        </Card>
+
+        <Card title="Aparência" description="As cores do seu site. A prévia muda na hora; o site, só depois de salvar.">
+          <ThemePicker
+            value={form.theme}
+            onChange={(theme) => update("theme", theme)}
+            name={form.name}
+            tagline={form.tagline}
+          />
+          {errors.theme && <p className="text-sm text-danger">{errors.theme}</p>}
         </Card>
 
         {/* Barra de salvar: gruda embaixo, logo acima das abas do painel */}

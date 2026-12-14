@@ -26,8 +26,26 @@
   <html data-theme="rose">, e só as variáveis de cor mudam: todas as classes
   (bg-primary, border-line...) acompanham sozinhas. Nude é o padrão acima.
   Contraste de cada tema conferido em WCAG AA (mínimo 4.5:1).
+
+  Sem ":root" no seletor: o tema vale em qualquer elemento, não só no <html>.
+  As variáveis CSS são herdadas, então uma <div data-theme="sage"> pinta só o
+  que está dentro dela (é assim que funciona a prévia na aba Ajustes).
+  Funciona porque o @theme acima NÃO é "inline": as classes usam var(--color-...).
 */
-:root[data-theme="rose"] {
+
+/* Nude repetido aqui para a prévia mostrar Nude mesmo com o site em outro tema */
+[data-theme="nude"] {
+    --color-background: #fffcf9;
+    --color-tint: #f9f0e8;
+    --color-soft: #eeddcd;
+    --color-line: #eee2d7;
+    --color-primary: #8e5a40;
+    --color-primary-hover: #774a34;
+    --color-ink: #2b231f;
+    --color-muted: #74665f;
+}
+
+[data-theme="rose"] {
     --color-background: #fffbfa;
     --color-tint: #fcf0ef;
     --color-soft: #f5dcda;
@@ -38,7 +56,7 @@
     --color-muted: #7d6a6e;
 }
 
-:root[data-theme="peach"] {
+[data-theme="peach"] {
     --color-background: #fffaf7;
     --color-tint: #ffefe8;
     --color-soft: #fad9cb;
@@ -49,7 +67,7 @@
     --color-muted: #76655e;
 }
 
-:root[data-theme="sage"] {
+[data-theme="sage"] {
     --color-background: #fafcfa;
     --color-tint: #eef4ef;
     --color-soft: #d6e4d9;
@@ -60,7 +78,7 @@
     --color-muted: #5f6e64;
 }
 
-:root[data-theme="graphite"] {
+[data-theme="graphite"] {
     --color-background: #fafaf9;
     --color-tint: #f5f5f4;
     --color-soft: #e7e5e4;
