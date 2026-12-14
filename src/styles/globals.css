@@ -89,6 +89,15 @@
     --color-muted: #716a65;
 }
 
+/* Listras diagonais: bloqueios e horários fora do expediente na grade da Agenda */
+@utility bg-hatch {
+    background-image: repeating-linear-gradient(
+        135deg,
+        var(--color-line) 0 6px,
+        transparent 6px 12px
+    );
+}
+
 /* Faixas com rolagem lateral (datas, serviços) sem a barra aparecendo */
 @utility scrollbar-none {
     scrollbar-width: none;

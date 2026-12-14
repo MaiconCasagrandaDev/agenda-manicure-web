@@ -17,11 +17,23 @@ export type AdminAppointment = {
   items: { serviceName: string }[];
 };
 
+// Bloqueio visto de um dia (recortado a ele pela API)
+export type DayBlock = {
+  id: number;
+  full: boolean; // cobre o dia inteiro
+  from: string; // "16:00"
+  to: string; // "18:00"; "24:00" quando vai até a meia-noite
+  reason: string | null;
+};
+
 export type AppointmentList = {
   pendingCount: number;
   date?: string;
   appointments: AdminAppointment[];
 };
+
+// GET ?date=: o dia inteiro (pendentes, confirmados, atendidos) + bloqueios
+export type DayAgenda = AppointmentList & { date: string; blocks: DayBlock[] };
 
 export type AppointmentAction = "confirm" | "decline" | "cancel";
 
@@ -34,7 +46,7 @@ export async function getPendingAppointments(): Promise<AppointmentList> {
   return response.json();
 }
 
-export async function getDayAppointments(date: string): Promise<AppointmentList> {
+export async function getDayAppointments(date: string): Promise<DayAgenda> {
   const params = new URLSearchParams({ date });
   const response = await fetch(`${API_URL}/admin/appointments?${params}`, {
     credentials: "include",
